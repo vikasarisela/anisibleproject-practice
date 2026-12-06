@@ -1,7 +1,6 @@
 - name: ec2 and route53 creation
   hosts: local
   connection: local
-  become: yes
   vars:
     ami_id: ami-0055977a6e828a4f4
     vpc_subnet_id: vpc-09512b44c056b532d
