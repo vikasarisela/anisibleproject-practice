@@ -7,6 +7,9 @@
     aws_region: us-east-1
     security_group: sg-078b5b6fd0b968a71
 
+    instances:
+    - mongodb
+
   tasks:
   - name: ec2 creation 
     amazon.aws.ec2_instance:
@@ -15,11 +18,25 @@
       image_id: "{{ ami_id }}"
       vpc_subnet_id: "{{ vpc_subnet_id }}"
       aws_region: "{{ aws_region }}"
-    loop:
-    - mongodb
-    # - redis
+    loop: "{{ instances }}"
     register: ec2_output
 
   - name: Display EC2 output
     ansible.builtin.debug:
         var: ec2_output
+
+  - name: display public ipaddress 
+    ansible.builtin.debug:
+      msg: "{{ item.instances[0].public_ip_address }}"
+    loop: "{{ ec2_output.results }}"
+
+  
+  - name: Create a dns record
+    amazon.aws.route53:
+       state: present
+       zone: foo.com
+       record: "{{ instances }}"
+       type: A
+       ttl: 7200
+       value: 198.51.100.1,198.51.100.2,198.51.100.3
+       wait: true
