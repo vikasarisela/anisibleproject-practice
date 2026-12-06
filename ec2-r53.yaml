@@ -17,4 +17,9 @@
       aws_region: "{{ aws_region }}"
     loop:
     - mongodb
-    - redis
+    # - redis
+    register: ec2_output
+
+  - name: Display EC2 output
+    ansible.builtin.debug:
+        var: ec2_output
