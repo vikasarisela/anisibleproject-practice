@@ -1,0 +1,20 @@
+- name: ec2 and route53 creation
+  hosts: local
+  become: yes
+  vars:
+  ami_id: ami-0055977a6e828a4f4
+  vpc_subnet_id: vpc-09512b44c056b532d
+  aws_region: us-east-1
+  security_group: sg-078b5b6fd0b968a71
+
+  hosts:
+  - name: ec2 creation 
+    amazon.aws.ec2_instance:
+      name: "{{ item }}"
+      instance_type: t3.micro
+      image_id: "{{ ami_id }}"
+      vpc_subnet_id: "{{ vpc_subnet_id }}"
+      aws_region: "{{ aws_region }}"
+    loop:
+    - mongodb
+    - redis
