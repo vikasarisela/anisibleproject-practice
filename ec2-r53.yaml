@@ -2,10 +2,10 @@
   hosts: local
   become: yes
   vars:
-  ami_id: "ami-0055977a6e828a4f4"
-  vpc_subnet_id: vpc-09512b44c056b532d
-  aws_region: us-east-1
-  security_group: sg-078b5b6fd0b968a71
+    ami_id: ami-0055977a6e828a4f4
+    vpc_subnet_id: vpc-09512b44c056b532d
+    aws_region: us-east-1
+    security_group: sg-078b5b6fd0b968a71
 
   tasks:
   - name: ec2 creation 
