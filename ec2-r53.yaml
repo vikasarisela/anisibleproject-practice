@@ -23,21 +23,21 @@
     loop: "{{ instances }}"
     register: ec2_output
 
-  - name: Display EC2 output
-    ansible.builtin.debug:
-        var: ec2_output
+  # - name: Display EC2 output
+  #   ansible.builtin.debug:
+  #       var: ec2_output
 
-  - name: display public ipaddress  
-    ansible.builtin.debug:
-      msg: "{{ item.instances[0].public_ip_address }}"
-    loop: "{{ ec2_output.results }}"
+  # - name: display public ipaddress  
+  #   ansible.builtin.debug:
+  #     msg: "{{ item.instances[0].public_ip_address }}"
+  #   loop: "{{ ec2_output.results }}"
 
   
   - name: Create a dns record
     amazon.aws.route53:
        state: present
        zone: devopslearning.fun
-       record: "{{ instances }}.{{ domain_name }}"
+       record: "{{ item.item }}.{{ domain_name }}"
        type: A
        ttl: 1
        value: "{{ item.instances[0].private_ip_address }}"
