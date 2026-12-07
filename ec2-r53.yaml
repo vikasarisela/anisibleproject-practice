@@ -6,7 +6,8 @@
     vpc_subnet_id: subnet-068965af7cdc390de
     aws_region: us-east-1
     security_group: sg-078b5b6fd0b968a71
-    domain_name: vikas.com
+    domain_name: devopslearning.fun
+
 
     instances:
     - mongodb
@@ -35,9 +36,22 @@
   - name: Create a dns record
     amazon.aws.route53:
        state: present
-       zone: foo.com
-       record: "{{ instances }}"
+       zone: devopslearning.fun
+       record: "{{ instances }}.{{ domain_name }}"
        type: A
-       ttl: 7200
-       value: 198.51.100.1,198.51.100.2,198.51.100.3
-       wait: true
+       ttl: 1
+       value: "{{ item.instances[0].public_ip_address }}"
+       overwrite: true
+    loop: "{{ ec2_output.results }}"
+
+  - name: Create a dns record for frontend
+    amazon.aws.route53:
+       state: present
+       zone: "{{ domain_name }}"
+       record: "{{ instances }}.{{ domain_name }}"
+       type: A
+       ttl: 1
+       value: "{{ item.instances[0].public_ip_address }}"
+       overwrite: true
+    when: item.item == "frontend"
+    loop: "{{ ec2_output.results }}"
