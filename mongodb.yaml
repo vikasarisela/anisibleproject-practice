@@ -9,8 +9,10 @@
       src: ./mongodb.repo
       dest: /etc/yum.repos.d/mongo.repo
     
-  - name: install mongodb 
-    ansible.builtin.command: dnf install mongodb-org -y
+  - name: install mongodb server
+    ansible.builtin.package:
+      name: mongodb-org
+      state: present
   
   - name: Bind MongoDB to all interfaces
     ansible.builtin.replace:
