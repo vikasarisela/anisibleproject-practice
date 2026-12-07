@@ -1,4 +1,4 @@
-- name: Install mongodb  
+- name: Install Redis  
   hosts: redis
   become: true
 

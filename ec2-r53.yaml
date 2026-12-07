@@ -11,6 +11,7 @@
 
     instances:
     - mongodb
+    - redis
 
   tasks:
   - name: ec2 creation 
