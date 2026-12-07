@@ -6,7 +6,7 @@
 
   - name: Copy file with owner and permissions
     ansible.builtin.copy:
-    src: ./mongoddb.repo
+    src: ./mongodb.repo
     dest: /etc/yum.repos.d/mongo.repo
     
   - name: install mongodb 
