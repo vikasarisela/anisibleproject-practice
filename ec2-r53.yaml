@@ -27,7 +27,7 @@
     ansible.builtin.debug:
         var: ec2_output
 
-  - name: display public ipaddress 
+  - name: display public ipaddress  
     ansible.builtin.debug:
       msg: "{{ item.instances[0].public_ip_address }}"
     loop: "{{ ec2_output.results }}"

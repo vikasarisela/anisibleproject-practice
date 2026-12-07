@@ -1,0 +1,36 @@
+- name: Install mongodb  
+  hosts: mongodb
+  become: true
+
+  tasks:
+
+  - name: Copy file with owner and permissions
+    ansible.builtin.copy:
+    src: ./mongoddb.repo
+    dest: /etc/yum.repos.d/mongo.repo
+    
+  - name: install mongodb 
+    ansible.builtin.command: dnf install mongodb-org -y
+  
+  - name: Bind MongoDB to all interfaces
+    ansible.builtin.replace:
+     path: /etc/mongod.conf
+     regexp: '127\.0\.0\.1'
+     replace: '0.0.0.0'
+    notify: Restart mongod
+  
+  - name: Ensure mongod is enabled and running
+    ansible.builtin.systemd:
+      name: mongod
+      enabled: true
+      state: started
+  
+  handlers:
+  - name: Restart mongod
+    ansible.builtin.systemd:
+      name: mongod
+      state: restarted
+
+
+# If you want MongoDB to restart only when /etc/mongod.conf actually changes, combine enabled: true with a handler:
+#yaml
