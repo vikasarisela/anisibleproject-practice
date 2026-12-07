@@ -6,7 +6,7 @@
     vpc_subnet_id: subnet-068965af7cdc390de
     aws_region: us-east-1
     security_group: sg-078b5b6fd0b968a71
-    domain_name: devopslearning.fun
+    domain_name: "devopslearning.fun"
 
 
     instances:
