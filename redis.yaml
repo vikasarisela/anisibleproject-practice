@@ -2,7 +2,7 @@
   hosts: redis
   become: true
 
-  hosts:
+  tasks:
   - name: disable default redis
     ansible.builtin.command: dnf module disable redis -y
 
