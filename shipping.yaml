@@ -1,5 +1,5 @@
 - name: Setup Shipping Service
-  hosts: Shipping
+  hosts: shipping
   because: yes
 
   tasks:

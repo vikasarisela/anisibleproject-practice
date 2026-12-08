@@ -12,8 +12,14 @@
     instances:
     # - mongodb
     # - redis
-    - mysql
-    - catalogue
+    # - mysql
+    # - catalogue
+    - rabbitmq
+    - User
+    - Cart
+    - Shipping
+    - Payment
+    - frontend
     
 
   tasks:

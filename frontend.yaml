@@ -1,5 +1,5 @@
 - name: Frontend service
-  hosts: Frontend
+  hosts: frontend
   become: yes
 
   tasks:

@@ -1,5 +1,5 @@
 - name: Catalogue Service setup
-  hosts: Catalogue
+  hosts: catalogue
   become: yes
 
   tasks:
