@@ -51,8 +51,8 @@
   
   - name: copy payment service
     ansible.builtin.copy:
-    src: payment.service
-    dest: /etc/systemd/system/payment.service
+      src: payment.service
+      dest: /etc/systemd/system/payment.service
   
   - name: start and enable payment server
     ansible.builtin.service:
