@@ -11,8 +11,8 @@
   
   - name: Install nginx
     ansible.builtin.dnf:
-    name: nginx
-    state: present
+      name: nginx
+      state: present
   
   - name: Remove default web content and configuration
     ansible.builtin.file:
@@ -26,9 +26,9 @@
   
   - name: Download frontend code 
     ansible.builtin.get_url:
-    url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
-    dest: /tmp/frontend.zip
-  
+      url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
+      dest: /tmp/frontend.zip
+    
   - name: extract frontend application
     ansible.builtin.unarchive:
       src: /tmp/frontend.zip
@@ -37,8 +37,8 @@
   
   - name: copy nginx configuration
     ansible.builtin.copy:
-    src: nginx.conf
-    dest: /etc/nginx/nginx.conf
+      src: nginx.conf
+      dest: /etc/nginx/nginx.conf
   
   - name: restart nginx
     ansible.builtin.service:
