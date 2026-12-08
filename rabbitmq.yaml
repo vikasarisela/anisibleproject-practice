@@ -15,7 +15,7 @@
   
   - name: Start the service
     ansible.builtin.service:
-      name: rabbitmq
+      name: rabbitmq-server
       state: started
       enabled: true
   
