@@ -10,8 +10,10 @@
 
 
     instances:
-    - mongodb
-    - redis
+    # - mongodb
+    # - redis
+    - mysql
+    - catalogue
     
 
   tasks:
