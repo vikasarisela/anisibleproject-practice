@@ -1,6 +1,6 @@
 - name: Setup Shipping Service
   hosts: shipping
-  because: yes
+  become: yes
 
   tasks:
   - name: Install Maven
