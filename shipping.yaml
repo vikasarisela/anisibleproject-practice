@@ -39,8 +39,8 @@
   
   - name: Extract shipping code 
     ansible.builtin.get_url:
-    url: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
-    dest: /tmp/shipping.zip
+      url: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+      dest: /tmp/shipping.zip
   
   - name: extract user application
     ansible.builtin.unarchive:
