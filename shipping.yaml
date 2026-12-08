@@ -64,7 +64,7 @@
       dest: /etc/systemd/system/shipping.service
   
   - name: login and load data 
-    ansible.mysql.mysql_db:
+    community.mysql.mysql_db:
       state: import
       name: all 
       login_host: mysql.devopslearning.fun 
