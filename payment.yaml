@@ -46,7 +46,7 @@
       requirements: requirements.txt
       executable: pip3.9
     args:
-      chrdir: /app
+      chdir: /app
 
   
   - name: copy payment service
