@@ -5,8 +5,8 @@
   tasks:
   - name: copy rabbitmq repo
     ansible.builtin.copy:
-    src: rabbitmq.repo
-    dest: /etc/yum.repos.d/rabbitmq.repo
+      src: rabbitmq.repo
+      dest: /etc/yum.repos.d/rabbitmq.repo
   
   - name: Install rabbitmq
     ansible.builtin.package:
